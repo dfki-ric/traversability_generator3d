@@ -94,10 +94,11 @@ Automatic Install of Dependencies &amp; Build</h1>
 <div class="fragment"><div class="line">git clone https://github.com/dfki-ric/traversability_generator3d.git</div>
 <div class="line">cd traversability_generator3d</div>
 <div class="line">mkdir build &amp;&amp; cd build</div>
-<div class="line">cmake -DINSTALL_DEPS=ON -DRUN_TESTS=ON -DCMAKE_INSTALL_PREFIX=./install ..</div>
+<div class="line">cmake -DINSTALL_DEPS=ON -DROCK_TEST_ENABLED=ON -DCMAKE_INSTALL_PREFIX=./install ..</div>
 <div class="line">make install</div>
 <div class="line">source install/env.sh</div>
-</div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="autotoc_md4"></a>
+</div><!-- fragment --><p>With <span class="tt">-DROCK_TEST_ENABLED=ON</span>, <span class="tt">ctest</span> in the build folder runs the tests (no installation needed).</p>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md4"></a>
 Node types</h1>
 <p>The core output of <span class="tt"><a class="el" href="namespacetraversability__generator3d.html">traversability_generator3d</a></span> is a <span class="tt">TraversabilityMap3d</span>, where each cell is represented as a node enriched with slope, step height, soil information, etc. <br  />
  To support planning and decision-making, nodes are classified into the following categories:</p>
