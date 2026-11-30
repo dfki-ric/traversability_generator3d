@@ -18,14 +18,18 @@ rock_library(traversability_generator3d
         maps
         pcl_segmentation${PCL_VERSION_SUFFIX}
         vizkit3d_debug_drawings-commands
-    # exported to the .pc file: the public header includes CGAL, whose headers
-    # need its link dependencies (GMP, MPFR) in the consumers (CGAL >= 6)
-    DEPS_TARGET
-        CGAL::CGAL
+        # the public header includes CGAL, whose headers need its link dependencies
+        # (GMP, MPFR) in the consumers (CGAL >= 6). Exported via pkg-config, since with
+        # DEPS_TARGET CGAL::CGAL, Rock.cmake would copy CGAL's include directories into
+        # the .pc file, including an empty -I from $<INSTALL_INTERFACE:include>.
+        gmpxx
+        mpfr
+        gmp
     DEPS
         # for its usage requirements, e.g. the C++ standard (C++17 from PCL 1.15 on)
         pcl_segmentation
     LIBS
+        CGAL::CGAL
         Boost::serialization
 )
 target_compile_features(traversability_generator3d PUBLIC cxx_std_14)
