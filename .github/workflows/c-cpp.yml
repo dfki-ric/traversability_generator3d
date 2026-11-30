@@ -43,9 +43,10 @@ jobs:
     - name: build_traversability_generator3d
       run: |
         mkdir build && cd build
-        cmake -DINSTALL_DEPS=ON -DRUN_TESTS=ON -DCMAKE_INSTALL_PREFIX=./install ..
-        make -j install
-        ./test/test_TraversabilityGenerator3d
+        cmake -DINSTALL_DEPS=ON -DROCK_TEST_ENABLED=ON -DCMAKE_INSTALL_PREFIX=./install ..
+        cmake --build . -j $(nproc)
+        # also installs into a staging prefix and checks the installed .pc file
+        ctest --output-on-failure
 
     - name: Show ccache statistics
       if: always()
