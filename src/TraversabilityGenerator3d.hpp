@@ -41,6 +41,7 @@ protected:
     bool addInitialPatch;
     Eigen::Affine3d initialPatch2Mls;
     double patchRadius;
+    double patchGroundTolerance = 0.05;
 
     std::vector<TravGenNode*> obstacleNodesGrowList;
     
@@ -209,7 +210,11 @@ public:
     void clearTrMap();
     void clearSoilMap();
 
-    void setInitialPatch(const Eigen::Affine3d &ground2Mls, double patchRadius);
+    /** groundTolerance: a cell that already has a surface within this height of the patch's
+     *  plane keeps its own surface and gets no patch. With the default only a surface at the
+     *  plane's own height counts; with a larger value measured ground wins over the assumed
+     *  plane, which otherwise lies next to it at another height and makes a step. */
+    void setInitialPatch(const Eigen::Affine3d &ground2Mls, double patchRadius, double groundTolerance = 0.05);
 
     void setSoilType(SoilNode * node, SoilType soilType);
     bool addSoilNode(const SoilSample& sample);

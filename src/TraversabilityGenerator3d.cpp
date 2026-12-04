@@ -179,15 +179,21 @@ TraversabilityGenerator3d::~TraversabilityGenerator3d()
     clearSoilMap();
 }
 
-void TraversabilityGenerator3d::setInitialPatch(const Eigen::Affine3d& ground2Mls, double patchRadius)
+void TraversabilityGenerator3d::setInitialPatch(const Eigen::Affine3d& ground2Mls, double patchRadius, double groundTolerance)
 {
     initialPatch2Mls = ground2Mls;
+    patchGroundTolerance = groundTolerance;
     addInitialPatch = true;
 
     this->patchRadius = patchRadius;
 
     if(mlsGrid)
+    {
+        // Added now, so not again by the next setMLSGrid(): the flag stayed set, and a later
+        // grid got this patch a second time, at the place it had been requested for.
         addInitialPatchToMLS();
+        addInitialPatch = false;
+    }
 }
 
 const maps::grid::TraversabilityMap3d<TravGenNode *> & TraversabilityGenerator3d::getTraversabilityMap() const
@@ -1527,7 +1533,7 @@ void TraversabilityGenerator3d::addInitialPatchToMLS()
             bool hasPatch = false;
             for(const MLGrid::PatchType &p: ll)
             {
-                if(p.isCovered(posMLS.z(), 0.05))
+                if(p.isCovered(posMLS.z(), patchGroundTolerance))
                 {
                     hasPatch = true;
                     break;
