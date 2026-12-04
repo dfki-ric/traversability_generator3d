@@ -254,7 +254,7 @@ bool TraversabilityGenerator3d::computePlaneRansac(TravGenNode& node)
     // narrow band breaks hole-filling and slope fits (leaves UNKNOWN holes). The search
     // cuboid already bounds z to +-maxStepHeight, and RANSAC's inlier threshold rejects
     // the remaining outliers.
-    const double minVerticalNormalZ = std::cos(config.maxSlope);
+    const double minVerticalNormalZ = std::cos(groundPatchSlope());
     int patchCnt = 0;
     for(size_t y = 0; y < area.getNumCells().y(); y++)
     {
@@ -1533,6 +1533,12 @@ void TraversabilityGenerator3d::addInitialPatchToMLS()
             bool hasPatch = false;
             for(const MLGrid::PatchType &p: ll)
             {
+                // only ground counts: a patch the plane fit leaves out (a wall, a noisy patch
+                // too steep to be ground) must not keep the initial patch out of its cell
+                Eigen::Vector3f n = p.getNormal();
+                if(!n.allFinite() || n.norm() <= 0.0f
+                   || std::abs(n.z()) / n.norm() < std::cos(groundPatchSlope()))
+                    continue;
                 if(p.isCovered(posMLS.z(), patchGroundTolerance))
                 {
                     hasPatch = true;

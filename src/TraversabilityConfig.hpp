@@ -20,6 +20,7 @@ public:
     TraversabilityConfig()
         : maxStepHeight(0.05)
         , maxSlope(0.5)
+        , groundPatchMaxSlope(0.0)
         , inclineLimittingMinSlope(0.2)
         , inclineLimittingLimit(0.1)
         , costFunctionDist(0.0)
@@ -54,6 +55,12 @@ public:
 
     /**[rad] maximum traversable slope. Above this slope no travmap entries will be generated*/
     double maxSlope;
+
+    /** [rad] An MLS patch whose surface is steeper than this is not ground (a wall, a curb) and is
+     *  left out of the plane fit of a cell. 0: maxSlope. A sparse map (one lidar, rings far apart)
+     *  has patches with noisy normals: with a low maxSlope too many of them were taken for walls,
+     *  cells lost their ground and became UNMEASURED obstacles, the robot's own cell included. */
+    double groundPatchMaxSlope;
 
     /** ---- incline limitting -----
      * The orientation at which the path crosses the incline of the terrain is limited. The steeper the terrain, the less is the path allowed to deviate from the steepest direction. I.e. the steeper it gets, the more

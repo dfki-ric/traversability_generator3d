@@ -199,6 +199,8 @@ protected:
     TraversabilityConfig config;
     
     void addInitialPatchToMLS();
+    /** groundPatchMaxSlope, or maxSlope if that is 0 */
+    double groundPatchSlope() const { return config.groundPatchMaxSlope > 0.0 ? config.groundPatchMaxSlope : config.maxSlope; }
 
     SoilNode* generateStartSoilNode(const Eigen::Vector3d& startPos);
 
