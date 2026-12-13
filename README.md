@@ -41,10 +41,12 @@ Install dependencies automatically when building traversability_generator3d. Def
 git clone https://github.com/dfki-ric/traversability_generator3d.git
 cd traversability_generator3d
 mkdir build && cd build
-cmake -DINSTALL_DEPS=ON -DRUN_TESTS=ON -DCMAKE_INSTALL_PREFIX=./install ..
+cmake -DINSTALL_DEPS=ON -DROCK_TEST_ENABLED=ON -DCMAKE_INSTALL_PREFIX=./install ..
 make install
 source install/env.sh
 ```
+
+With `-DROCK_TEST_ENABLED=ON`, `ctest` in the build folder runs the tests (no installation needed).
 
 ## Node types
 

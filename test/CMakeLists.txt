@@ -22,3 +22,25 @@ find_package(OpenMP)
 if(OpenMP_CXX_FOUND)
   target_link_libraries(test_ParallelExpansion OpenMP::OpenMP_CXX)
 endif()
+
+add_test(NAME TraversabilityGenerator3d COMMAND test_TraversabilityGenerator3d)
+add_test(NAME ParallelExpansion COMMAND test_ParallelExpansion)
+
+# Install into a staging prefix (the .pc files are relocatable), then build the unit test
+# with the flags of the installed .pc file only, as Rock packages (e.g. orogen typekits) use
+# the library. The dependencies are expected in CMAKE_INSTALL_PREFIX (INSTALL_DEPS) or in
+# PKG_CONFIG_PATH.
+set(_stage "${CMAKE_BINARY_DIR}/install-test")
+add_test(NAME install.clean COMMAND ${CMAKE_COMMAND} -E rm -rf "${_stage}")
+set_tests_properties(install.clean PROPERTIES FIXTURES_SETUP install_clean)
+add_test(NAME install.run
+  COMMAND ${CMAKE_COMMAND} --install "${CMAKE_BINARY_DIR}" --prefix "${_stage}")
+set_tests_properties(install.run PROPERTIES
+  FIXTURES_REQUIRED install_clean
+  FIXTURES_SETUP installed)
+add_test(NAME pkgconfig
+  COMMAND ${CMAKE_COMMAND} -E env CXX=${CMAKE_CXX_COMPILER}
+    bash ${CMAKE_CURRENT_SOURCE_DIR}/check_pkgconfig.bash
+    "${_stage}" "${CMAKE_INSTALL_PREFIX}"
+    ${CMAKE_CURRENT_SOURCE_DIR}/test_TraversabilityGenerator3d.cpp -lboost_serialization)
+set_tests_properties(pkgconfig PROPERTIES FIXTURES_REQUIRED installed)
