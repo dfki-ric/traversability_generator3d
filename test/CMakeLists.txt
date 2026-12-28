@@ -23,6 +23,16 @@ if(OpenMP_CXX_FOUND)
   target_link_libraries(test_ParallelExpansion OpenMP::OpenMP_CXX)
 endif()
 
+# The command without GUI against the library
+add_executable(test_TravgenFromPly test_TravgenFromPly.cpp)
+target_link_libraries(test_TravgenFromPly
+  traversability_generator3d
+  Boost::filesystem
+)
+target_compile_definitions(test_TravgenFromPly PRIVATE TRAVGEN3D_FROM_PLY="$<TARGET_FILE:travgen3d_from_ply>")
+add_dependencies(test_TravgenFromPly travgen3d_from_ply)
+
+add_test(NAME TravgenFromPly COMMAND test_TravgenFromPly)
 add_test(NAME TraversabilityGenerator3d COMMAND test_TraversabilityGenerator3d)
 add_test(NAME ParallelExpansion COMMAND test_ParallelExpansion)
 
