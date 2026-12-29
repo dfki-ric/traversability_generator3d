@@ -29,4 +29,5 @@ rock_init()
 rock_feature(NOCURDIR)
 rock_standard_layout()
 
+add_subdirectory(cli)
 add_subdirectory(gui)

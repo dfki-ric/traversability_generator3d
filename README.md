@@ -160,6 +160,38 @@ Below the visualization window, the GUI provides:
 
 This interaction model ensures a **clear separation** between navigation setup and environment annotation.
 
+## Command without GUI
+
+`travgen3d_from_ply` builds the MLS of a point cloud and the traversability map on it, and writes both to one file. It needs neither Qt nor a display.
+
+```
+travgen3d_from_ply --config settings.yml --starts starts.txt cloud.ply maps.ply
+```
+
+`settings.yml` has two optional sections. Missing values keep the defaults of the library, an unknown name is an error:
+
+```yaml
+mls:                # gapSize, thickness, resolution, min_x, max_x, min_y, max_y
+  gapSize: 1.0
+  resolution: 0.2
+travConfig:         # the members of TraversabilityConfig
+  gridResolution: 0.1
+  maxStepHeight: 0.25
+  robotSizeX: 1.1
+  robotSizeY: 0.7
+```
+
+`starts.txt` has one start position `x y z` per line, on the ground (`distToGround` is not subtracted). The map grows from each of them.
+
+`maps.ply` is a binary PLY file with two elements. The settings and the numbers of the types and causes are in the comments of its header:
+
+| Element | Properties |
+|---|---|
+| `mls_patch` | centre of the cell (`x`, `y`), mean of the points (`mean_x`, `mean_y`, `mean_z`), `bottom`, `top`, normal (`nx`, `ny`, `nz`), number of `points` |
+| `traversability_cell` | `x`, `y`, `z`, `slope`, `type` (node type), `cause` (why it is an obstacle) |
+
+The same input always gives the same file, with any number of threads.
+
 ## Run Example with Test Data  
 
 You can quickly verify the setup by downloading and running the provided test datasets.  
